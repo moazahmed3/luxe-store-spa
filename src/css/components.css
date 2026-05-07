@@ -1,0 +1,109 @@
+/* ============================================
+   LUXE STORE — Reusable Components
+   ============================================ */
+
+/* ── Toast Notifications ────────────────── */
+.luxe-toast {
+  background: var(--clr-carbon);
+  border: var(--border-muted);
+  border-left: 3px solid var(--clr-gold);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4) var(--sp-5);
+  color: var(--clr-ivory);
+  font-family: var(--ff-body);
+  font-size: var(--fs-sm);
+  min-width: 280px;
+  max-width: 360px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  animation: toastSlideIn var(--dur-slow) var(--ease-out) both;
+  position: relative;
+  overflow: hidden;
+}
+.luxe-toast::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--clr-gold);
+  animation: toastProgress 3s linear forwards;
+}
+.luxe-toast.toast-success { border-left-color: var(--clr-success); }
+.luxe-toast.toast-success::after { background: var(--clr-success); }
+.luxe-toast.toast-error { border-left-color: var(--clr-danger); }
+.luxe-toast.toast-error::after { background: var(--clr-danger); }
+.luxe-toast.toast-info { border-left-color: var(--clr-info); }
+.luxe-toast.toast-info::after { background: var(--clr-info); }
+.luxe-toast.toast-warning { border-left-color: var(--clr-warning); }
+.luxe-toast.toast-warning::after { background: var(--clr-warning); }
+
+.toast-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.luxe-toast.toast-success .toast-icon { color: var(--clr-success); }
+.luxe-toast.toast-error .toast-icon { color: var(--clr-danger); }
+.luxe-toast.toast-info .toast-icon { color: var(--clr-info); }
+.luxe-toast.toast-warning .toast-icon { color: var(--clr-warning); }
+.luxe-toast:not([class*='toast-success']):not([class*='toast-error']):not([class*='toast-info']):not([class*='toast-warning']) .toast-icon {
+  color: var(--clr-gold);
+}
+
+.toast-content { flex: 1; }
+.toast-title {
+  font-weight: var(--fw-semi);
+  color: var(--clr-ivory);
+  margin-bottom: 2px;
+}
+.toast-message { color: var(--clr-mist); line-height: 1.4; }
+
+.toast-dismiss {
+  background: none;
+  border: none;
+  color: var(--clr-graphite);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  transition: color var(--dur-fast);
+  padding: 0;
+  line-height: 1;
+}
+.toast-dismiss:hover { color: var(--clr-silver); }
+
+.luxe-toast.dismissing {
+  animation: toastSlideOut var(--dur-base) var(--ease-in) forwards;
+}
+
+/* ── Section Divider ────────────────────── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin: var(--sp-8) 0;
+  color: var(--clr-graphite);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--clr-graphite);
+  opacity: 0.5;
+}
+
+/* ── Spinner ────────────────────────────── */
+.luxe-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(201,168,76,0.2);
+  border-top-color: var(--clr-gold);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
