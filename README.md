@@ -221,10 +221,7 @@ src/
 │       ├── helpers.js
 │       └── constants.js
 │
-├── pages/
-│   ├── login.html
-│   ├── register.html
-│   └── home.html
+
 │
 └── index.html
 ```
@@ -371,31 +368,7 @@ cart = [
 
 ---
 
-# 📸 Screenshots
 
-## 🔐 Login Page
-
-> Add Screenshot Here
-
----
-
-## 📝 Register Page
-
-> Add Screenshot Here
-
----
-
-## 🏠 Home Page
-
-> Add Screenshot Here
-
----
-
-## 🛒 Cart Page
-
-> Add Screenshot Here
-
----
 
 # ⚙️ Installation
 
